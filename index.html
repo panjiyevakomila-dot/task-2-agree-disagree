@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Task 2 — Agree or Disagree</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f8f9fa;
+    --bg3: #fff0f3;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --sub: #555577;
+    --accent: #e63946;
+    --accent2: #9d0208;
+    --green: #2d6a4f;
+    --greenbg: #d8f3dc;
+    --red: #9b2335;
+    --redbg: #ffe0e6;
+    --yellow: #7b5e00;
+    --yellowbg: #fff3cd;
+    --border: #f0d9dd;
+    --shadow: 0 2px 12px rgba(230,57,70,0.08);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f0f1a;
+    --bg2: #1a1a2e;
+    --bg3: #2a1620;
+    --card: #1e1e30;
+    --text: #e8eaf6;
+    --sub: #b8a5b0;
+    --accent: #ff6b81;
+    --accent2: #ff9aa8;
+    --green: #74c69d;
+    --greenbg: #1b4332;
+    --red: #f4a0ae;
+    --redbg: #4a1c24;
+    --yellow: #ffd166;
+    --yellowbg: #3d3000;
+    --border: #3a2530;
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; transition:.3s; }
+
+  .header { background:var(--accent); color:#fff; padding:1.5rem 2rem; position:sticky; top:0; z-index:200; box-shadow:0 2px 16px rgba(230,57,70,0.25); }
+  .header-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+  .header h1 { font-size:1.5rem; font-weight:700; }
+  .header p { font-size:.85rem; opacity:.9; margin-top:.2rem; }
+  .btn-theme { background:rgba(255,255,255,.2); border:none; color:#fff; padding:.5rem 1.1rem; border-radius:20px; cursor:pointer; font-size:.9rem; transition:.3s; }
+  .btn-theme:hover { background:rgba(255,255,255,.3); }
+
+  .nav { background:var(--bg2); border-bottom:1px solid var(--border); padding:.75rem 2rem; position:sticky; top:72px; z-index:190; }
+  .nav-inner { max-width:1100px; margin:0 auto; display:flex; gap:.5rem; flex-wrap:wrap; }
+  .nav-btn { background:var(--card); border:2px solid var(--border); color:var(--text); padding:.55rem 1.1rem; border-radius:8px; cursor:pointer; font-size:.85rem; font-weight:600; transition:.3s; }
+  .nav-btn:hover, .nav-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .wrap { max-width:1100px; margin:0 auto; padding:2rem; }
+  .section { display:none; animation:fadeIn .4s; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem; box-shadow:var(--shadow); }
+  .card-title { font-size:1.15rem; font-weight:700; color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+
+  .badge { display:inline-block; padding:.25rem .75rem; border-radius:20px; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+  .b-blue { background:var(--bg3); color:var(--accent2); }
+  .b-green { background:var(--greenbg); color:var(--green); }
+  .b-red { background:var(--redbg); color:var(--red); }
+  .b-yellow { background:var(--yellowbg); color:var(--yellow); }
+
+  table { width:100%; border-collapse:collapse; margin:.75rem 0; }
+  th { background:var(--accent); color:#fff; padding:.65rem 1rem; text-align:left; font-size:.9rem; }
+  td { padding:.6rem 1rem; border-bottom:1px solid var(--border); font-size:.92rem; }
+  tr:hover td { background:var(--bg2); }
+
+  .model-box { background:var(--bg3); border-left:4px solid var(--accent); padding:1.25rem; border-radius:8px; margin:.75rem 0; font-size:.95rem; line-height:1.9; }
+  .green-box { background:var(--greenbg); border-left:4px solid var(--green); padding:1rem; border-radius:8px; margin:.75rem 0; }
+  .green-box strong { color:var(--green); }
+  .red-box { background:var(--redbg); border-left:4px solid var(--red); padding:1rem; border-radius:8px; margin:.75rem 0; }
+  .red-box strong { color:var(--red); }
+  .yellow-box { background:var(--yellowbg); border-left:4px solid #ffc107; padding:1rem; border-radius:8px; margin:.75rem 0; }
+  .yellow-box strong { color:var(--yellow); }
+
+  .vgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.75rem; margin:.75rem 0; }
+  .vcard { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:.9rem; border-top:3px solid var(--accent); }
+  .vcard strong { color:var(--accent); display:block; margin-bottom:.4rem; font-size:.85rem; text-transform:uppercase; }
+  .vcard span { display:block; font-size:.9rem; padding:.2rem 0; border-bottom:1px solid var(--border); }
+  .vcard span:last-child { border:none; }
+
+  .ex-header { background:var(--accent); color:#fff; padding:.75rem 1.25rem; border-radius:8px 8px 0 0; font-weight:700; font-size:.95rem; margin-top:1.25rem; }
+  .ex-body { background:var(--bg2); border:1px solid var(--border); border-radius:0 0 8px 8px; padding:1.25rem; margin-bottom:1rem; }
+  .ex-q { margin:.75rem 0; padding:.75rem; background:var(--card); border-radius:8px; border-left:3px solid var(--accent); }
+  .ex-q p { margin-bottom:.5rem; font-weight:600; font-size:.95rem; }
+  input[type=text] { background:transparent; border:none; border-bottom:2px solid var(--accent); color:var(--text); padding:.2rem .4rem; font-size:.95rem; min-width:130px; outline:none; font-family:inherit; }
+  input[type=text]:focus { border-color:var(--accent2); }
+  .opt-list { list-style:none; margin:.4rem 0; }
+  .opt-list li { padding:.3rem .6rem; margin:.2rem 0; border-radius:6px; cursor:pointer; font-size:.92rem; display:flex; align-items:center; gap:.5rem; border:1px solid var(--border); background:var(--card); transition:.2s; }
+  .opt-list li:hover { border-color:var(--accent); background:var(--bg3); }
+  .opt-list li.correct { background:var(--greenbg); border-color:var(--green); color:var(--green); }
+  .opt-list li.wrong { background:var(--redbg); border-color:var(--red); color:var(--red); }
+  .btn-check { background:var(--accent); color:#fff; border:none; padding:.55rem 1.3rem; border-radius:8px; cursor:pointer; font-size:.9rem; font-weight:600; margin-top:.75rem; transition:.3s; }
+  .btn-check:hover { background:var(--accent2); }
+  .feedback { margin-top:.75rem; padding:.75rem; border-radius:8px; font-weight:600; display:none; }
+  .feedback.show { display:block; }
+  .feedback.ok { background:var(--greenbg); color:var(--green); }
+  .feedback.bad { background:var(--redbg); color:var(--red); }
+  textarea.ans { width:100%; min-height:90px; padding:.75rem; border-radius:8px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-family:inherit; font-size:.93rem; resize:vertical; transition:.3s; }
+  textarea.ans:focus { border-color:var(--accent); outline:none; }
+  .btn-reveal { background:var(--bg2); color:var(--accent); border:2px solid var(--accent); padding:.5rem 1.1rem; border-radius:8px; cursor:pointer; font-size:.88rem; font-weight:600; margin-top:.5rem; transition:.3s; }
+  .btn-reveal:hover { background:var(--accent); color:#fff; }
+  .answer-reveal { display:none; background:var(--greenbg); border-left:4px solid var(--green); padding:.9rem; border-radius:8px; margin-top:.5rem; font-size:.93rem; }
+  .answer-reveal.show { display:block; }
+
+  .checklist { list-style:none; }
+  .checklist li { padding:.5rem .75rem; margin:.3rem 0; background:var(--bg2); border-radius:8px; display:flex; align-items:start; gap:.6rem; font-size:.93rem; }
+  .checklist li::before { content:"✓"; color:var(--green); font-weight:700; flex-shrink:0; margin-top:.1rem; }
+
+  .scroll-top { position:fixed; bottom:1.5rem; right:1.5rem; background:var(--accent); color:#fff; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; font-size:1.2rem; display:none; box-shadow:var(--shadow); z-index:300; transition:.3s; }
+  .scroll-top.show { display:flex; align-items:center; justify-content:center; }
+  .scroll-top:hover { background:var(--accent2); transform:translateY(-3px); }
+
+  .slider-row { display:flex; align-items:center; gap:1rem; margin:1rem 0; }
+  .slider-row input[type=range] { flex:1; }
+  .slider-label { font-weight:700; min-width:140px; text-align:center; padding:.4rem .8rem; border-radius:8px; background:var(--bg3); color:var(--accent2); }
+
+  @media(max-width:700px) {
+    .header-inner { flex-direction:column; gap:.75rem; }
+    .wrap { padding:1rem; }
+    .vgrid { grid-template-columns:1fr; }
+    .header h1 { font-size:1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>🗣️ IELTS Task 2 — Agree or Disagree</h1>
+      <p>Complete Guide + Practice Exercises | Upper-Intermediate</p>
+    </div>
+    <button class="btn-theme" onclick="toggleTheme()">🌓 Theme</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show(0)">📖 Overview</button>
+    <button class="nav-btn" onclick="show(1)">🏗️ Structure</button>
+    <button class="nav-btn" onclick="show(2)">📝 Language</button>
+    <button class="nav-btn" onclick="show(3)">✅ Model Essay</button>
+    <button class="nav-btn" onclick="show(4)">💪 Exercises</button>
+    <button class="nav-btn" onclick="show(5)">📋 Checklist</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 0 — OVERVIEW
+══════════════════════════════════════════════ -->
+<div class="section active" id="s0">
+
+  <div class="card">
+    <div class="card-title">🗣️ What Is an Agree/Disagree Essay?</div>
+    <p>This is the most common IELTS Task 2 question type. You are given a statement and asked <strong>"To what extent do you agree or disagree?"</strong></p>
+
+    <div class="yellow-box" style="margin-top:1rem">
+      <strong>⚠️ Key point:</strong> "To what extent" means there are degrees of agreement. You don't have to choose a side completely — but you DO need ONE clear, consistent position throughout the whole essay.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Three Possible Positions</div>
+    <table>
+      <tr><th>Position</th><th>What It Means</th><th>How Often Used</th></tr>
+      <tr><td><strong>Full Agreement</strong></td><td>You support the statement completely</td><td>Common</td></tr>
+      <tr><td><strong>Full Disagreement</strong></td><td>You oppose the statement completely</td><td>Common</td></tr>
+      <tr><td><strong>Partial Agreement</strong></td><td>You agree with part of it, disagree with another part</td><td>Common — shows nuance</td></tr>
+    </table>
+
+    <div class="green-box" style="margin-top:1rem">
+      <strong>✅ All three positions can score Band 7+.</strong> What matters is HOW WELL you argue your position — not WHICH position you choose.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 What Examiners Look For</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Task Response</strong>
+        <span>Clear position from start to end</span>
+        <span>Position never changes</span>
+        <span>Ideas fully developed</span>
+      </div>
+      <div class="vcard">
+        <strong>Coherence</strong>
+        <span>Logical paragraph order</span>
+        <span>One main idea per paragraph</span>
+        <span>Clear linking</span>
+      </div>
+      <div class="vcard">
+        <strong>Vocabulary</strong>
+        <span>Opinion language</span>
+        <span>Topic-specific words</span>
+        <span>No repetition</span>
+      </div>
+      <div class="vcard">
+        <strong>Grammar</strong>
+        <span>Complex sentences</span>
+        <span>Accurate verb forms</span>
+        <span>Varied structures</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱️ Time Management</div>
+    <table>
+      <tr><th>Task</th><th>Time</th></tr>
+      <tr><td>Read question & decide your position</td><td>2 min</td></tr>
+      <tr><td>Plan 2 main reasons + examples</td><td>3 min</td></tr>
+      <tr><td>Write introduction + 2 body paragraphs + conclusion</td><td>30 min</td></tr>
+      <tr><td>Check grammar & spelling</td><td>5 min</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>40 min</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">❌ The #1 Mistake</div>
+    <div class="red-box">
+      <strong>Changing your position halfway through the essay.</strong><br><br>
+      Example of a problem essay:<br>
+      • Introduction: "I agree that..."<br>
+      • Body 1: argues FOR the statement<br>
+      • Body 2: argues AGAINST the statement<br>
+      • Conclusion: "Overall, I disagree..."<br><br>
+      This confuses the examiner and damages your Task Response score — even if your English is excellent!
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — STRUCTURE
+══════════════════════════════════════════════ -->
+<div class="section" id="s1">
+
+  <div class="card">
+    <div class="card-title">🏗️ Option A: Full Agreement / Disagreement (4 Paragraphs)</div>
+    <table>
+      <tr><th>#</th><th>Paragraph</th><th>Content</th></tr>
+      <tr><td>1</td><td><strong>Introduction</strong></td><td>Paraphrase + clear position statement</td></tr>
+      <tr><td>2</td><td><strong>Body 1</strong></td><td>First reason + explanation + example</td></tr>
+      <tr><td>3</td><td><strong>Body 2</strong></td><td>Second reason + explanation + example</td></tr>
+      <tr><td>4</td><td><strong>Conclusion</strong></td><td>Restate position + summarize reasons</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏗️ Option B: Partial Agreement (4-5 Paragraphs)</div>
+    <table>
+      <tr><th>#</th><th>Paragraph</th><th>Content</th></tr>
+      <tr><td>1</td><td><strong>Introduction</strong></td><td>Paraphrase + state you partially agree</td></tr>
+      <tr><td>2</td><td><strong>Body 1</strong></td><td>The part you AGREE with + reason + example</td></tr>
+      <tr><td>3</td><td><strong>Body 2</strong></td><td>The part you DISAGREE with + reason + example</td></tr>
+      <tr><td>4</td><td><strong>Conclusion</strong></td><td>Summarize your balanced position</td></tr>
+    </table>
+
+    <div class="yellow-box" style="margin-top:1rem">
+      <strong>⚠️ Partial agreement is NOT "Discuss Both Views"!</strong><br>
+      You still need YOUR opinion in every paragraph — you're explaining which PARTS of the statement you accept and which you reject.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ Introduction Templates</div>
+
+    <div class="model-box">
+      <strong>Template 1 (Full Agreement):</strong><br>
+      [Paraphrase the statement]. I completely/strongly agree with this view, primarily because <span style="color:var(--accent)">[reason 1]</span> and <span style="color:var(--accent)">[reason 2]</span>.
+    </div>
+
+    <div class="model-box">
+      <strong>Template 2 (Full Disagreement):</strong><br>
+      [Paraphrase the statement]. However, I disagree with this view, as I believe <span style="color:var(--accent)">[opposing reason]</span>.
+    </div>
+
+    <div class="model-box">
+      <strong>Template 3 (Partial Agreement):</strong><br>
+      [Paraphrase the statement]. While there is some truth in this claim, I believe it is only partially accurate, for reasons that this essay will explore.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📦 Body Paragraph Template (PEEL)</div>
+    <div class="model-box">
+      <strong>P</strong>oint — State your main idea (topic sentence)<br>
+      <strong>E</strong>xplain — Develop the idea with reasoning<br>
+      <strong>E</strong>xample — Give a specific, real-world example<br>
+      <strong>L</strong>ink — Connect back to your position
+    </div>
+
+    <div class="green-box">
+      <strong>Example:</strong><br>
+      <strong>P:</strong> One of the main reasons I support this view is that early exposure to technology develops crucial digital skills.<br>
+      <strong>E:</strong> Children who use computers from a young age become comfortable navigating digital tools, which is essential in almost every modern career.<br>
+      <strong>E:</strong> For instance, many primary schools in Estonia have introduced coding lessons from age seven, and students there consistently rank highly in international digital literacy tests.<br>
+      <strong>L:</strong> This demonstrates that early technological exposure can provide students with a significant long-term advantage.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✍️ Conclusion Templates</div>
+    <div class="model-box">
+      <strong>Full agreement/disagreement:</strong><br>
+      In conclusion, I [strongly agree/disagree] with the statement that <span style="color:var(--accent)">[paraphrase]</span>, mainly due to <span style="color:var(--accent)">[reason 1]</span> and <span style="color:var(--accent)">[reason 2]</span>.
+    </div>
+    <div class="model-box">
+      <strong>Partial agreement:</strong><br>
+      In conclusion, while I accept that <span style="color:var(--accent)">[part you agree with]</span>, I do not believe that <span style="color:var(--accent)">[part you disagree with]</span>. A more balanced approach would therefore be preferable.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — LANGUAGE
+══════════════════════════════════════════════ -->
+<div class="section" id="s2">
+
+  <div class="card">
+    <div class="card-title">💬 Opinion Language by Strength</div>
+    <table>
+      <tr><th>Strength</th><th>Phrases</th></tr>
+      <tr><td><strong>Strong agreement</strong></td><td>I firmly/strongly/wholeheartedly agree... | I am convinced that... | There is no doubt that...</td></tr>
+      <tr><td><strong>Moderate agreement</strong></td><td>I tend to agree that... | On the whole, I agree... | I am inclined to believe...</td></tr>
+      <tr><td><strong>Partial agreement</strong></td><td>I partially agree... | While I accept X, I do not believe Y | To a certain extent, I agree...</td></tr>
+      <tr><td><strong>Moderate disagreement</strong></td><td>I tend to disagree... | I am not entirely convinced that...</td></tr>
+      <tr><td><strong>Strong disagreement</strong></td><td>I firmly/strongly disagree... | I cannot agree with the view that... | This claim is, in my view, mistaken</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Linking Language for Argumentation</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Adding a Point</strong>
+        <span>Furthermore, ...</span>
+        <span>In addition, ...</span>
+        <span>Moreover, ...</span>
+        <span>Another reason is that...</span>
+      </div>
+      <div class="vcard">
+        <strong>Giving Reasons</strong>
+        <span>This is because...</span>
+        <span>The main reason for this is...</span>
+        <span>...due to the fact that</span>
+      </div>
+      <div class="vcard">
+        <strong>Giving Examples</strong>
+        <span>For example, ...</span>
+        <span>For instance, ...</span>
+        <span>A clear illustration of this is...</span>
+        <span>This can be seen in...</span>
+      </div>
+      <div class="vcard">
+        <strong>Showing Result</strong>
+        <span>As a result, ...</span>
+        <span>Consequently, ...</span>
+        <span>This means that...</span>
+        <span>This leads to...</span>
+      </div>
+      <div class="vcard">
+        <strong>Acknowledging Opposing Views</strong>
+        <span>Admittedly, ...</span>
+        <span>It could be argued that...</span>
+        <span>Some may claim that...</span>
+        <span>While it is true that...</span>
+      </div>
+      <div class="vcard">
+        <strong>Counter-arguing</strong>
+        <span>Nevertheless, ...</span>
+        <span>However, ...</span>
+        <span>This argument is flawed because...</span>
+        <span>This overlooks the fact that...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ Concession + Counter Structure (For Strong Essays)</div>
+    <div class="model-box">
+      <strong>Pattern:</strong> Admittedly, <span style="color:var(--accent)">[acknowledge opposing point]</span>. Nevertheless, <span style="color:var(--accent)">[explain why your position is still stronger]</span>.
+    </div>
+    <div class="green-box">
+      <strong>Example:</strong><br>
+      Admittedly, working from home can blur the boundary between personal and professional life. Nevertheless, this drawback is far outweighed by the increased flexibility and reduced commuting stress that remote work provides.
+    </div>
+    <div class="yellow-box">
+      <strong>⚠️ Why use this?</strong> It shows the examiner you understand the complexity of the issue — without changing your overall position. This is a Band 7+ technique.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 Phrases to Avoid</div>
+    <table>
+      <tr><th>❌ Avoid</th><th>✅ Use Instead</th></tr>
+      <tr><td>"I think..."</td><td>"I believe / In my opinion / I am of the view that..."</td></tr>
+      <tr><td>"In my opinion, I think..."</td><td>Choose ONE — don't combine</td></tr>
+      <tr><td>"It's a good thing"</td><td>"This is a beneficial development"</td></tr>
+      <tr><td>"A lot of people"</td><td>"Many individuals / A considerable number of people"</td></tr>
+      <tr><td>"And so on / etc."</td><td>Give a specific example instead</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — MODEL ESSAY
+══════════════════════════════════════════════ -->
+<div class="section" id="s3">
+
+  <div class="card">
+    <div class="card-title">📋 The Task</div>
+    <div class="yellow-box">
+      <strong>Question:</strong><br>
+      "Some people believe that university students should study whatever they like. Others believe that they should only be allowed to study subjects that will be useful in the future, such as those related to science and technology."<br><br>
+      <strong>To what extent do you agree or disagree?</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Model Essay — Band 7.0 (Full Disagreement Position)</div>
+
+    <div class="model-box">
+      <strong>Introduction:</strong><br>
+      It is sometimes argued that university students should be restricted to studying subjects with clear practical or economic value, such as science and technology, rather than being free to choose their own field. I disagree with this view, as I believe that allowing students to study subjects of personal interest leads to greater motivation and produces a more well-rounded society.
+    </div>
+
+    <div class="model-box">
+      <strong>Body Paragraph 1:</strong><br>
+      One of the main reasons I hold this view is that students perform significantly better when they study subjects they are genuinely passionate about. When learning is driven by curiosity rather than obligation, students tend to engage more deeply with the material and develop stronger critical thinking skills. For example, many successful entrepreneurs, such as the founders of major technology companies, originally studied subjects unrelated to their eventual careers, including philosophy and the arts, yet this background contributed to their creative approach to problem-solving. This suggests that restricting subject choice could actually reduce, rather than increase, future success.
+    </div>
+
+    <div class="model-box">
+      <strong>Body Paragraph 2:</strong><br>
+      Furthermore, a society made up entirely of science and technology graduates would lack essential skills in other vital areas. Admittedly, scientific and technical knowledge is crucial for economic development. Nevertheless, fields such as law, education, journalism, and the arts are equally important for maintaining a functioning, culturally rich society. If university education focused solely on technical subjects, there would be a severe shortage of professionals in these other essential fields, ultimately damaging society as a whole rather than benefiting it.
+    </div>
+
+    <div class="model-box">
+      <strong>Conclusion:</strong><br>
+      In conclusion, while I acknowledge the economic value of science and technology education, I do not believe students should be limited to these subjects. Allowing students the freedom to pursue their own interests not only improves academic performance but also ensures society maintains a healthy balance of skills across all sectors.
+    </div>
+
+    <p style="margin-top:.75rem; color:var(--sub); font-size:.88rem;"><em>Word count: 248 words</em></p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 Why This Scores Well</div>
+    <table>
+      <tr><th>Criterion</th><th>What the model does</th></tr>
+      <tr><td>Task Response</td><td>Clear "disagree" position stated in intro, maintained throughout, restated in conclusion</td></tr>
+      <tr><td>Coherence</td><td>Each body paragraph = one main reason; "Furthermore" links them logically</td></tr>
+      <tr><td>Vocabulary</td><td>Topic-specific words: "well-rounded," "critical thinking," "economic value"</td></tr>
+      <tr><td>Grammar</td><td>Concession-counter structure ("Admittedly... Nevertheless..."); complex sentences with subordinate clauses</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 — EXERCISES
+══════════════════════════════════════════════ -->
+<div class="section" id="s4">
+
+  <!-- EXERCISE 1: POSITION STRENGTH -->
+  <div class="ex-header">✏️ Exercise 1 — Identify the Position Strength</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem; color:var(--sub)">Choose whether each phrase shows STRONG, MODERATE, or PARTIAL agreement/disagreement.</p>
+
+    <div class="ex-q" id="ps1">
+      <p>1. "I firmly believe that this is the correct approach."</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'ps1',true)">A. Strong</li>
+        <li onclick="mcPick(this,'ps1',false)">B. Moderate</li>
+        <li onclick="mcPick(this,'ps1',false)">C. Partial</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="ps2">
+      <p>2. "While I accept that X is true, I do not believe Y."</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'ps2',false)">A. Strong</li>
+        <li onclick="mcPick(this,'ps2',false)">B. Moderate</li>
+        <li onclick="mcPick(this,'ps2',true)">C. Partial</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="ps3">
+      <p>3. "I tend to agree with this view, although there are some exceptions."</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'ps3',false)">A. Strong</li>
+        <li onclick="mcPick(this,'ps3',true)">B. Moderate</li>
+        <li onclick="mcPick(this,'ps3',false)">C. Partial</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="ps4">
+      <p>4. "This claim is, in my view, fundamentally mistaken."</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'ps4',true)">A. Strong</li>
+        <li onclick="mcPick(this,'ps4',false)">B. Moderate</li>
+        <li onclick="mcPick(this,'ps4',false)">C. Partial</li>
+      </ul>
+    </div>
+
+    <div class="ex-q" id="ps5">
+      <p>5. "To a certain extent, I agree, but only under specific circumstances."</p>
+      <ul class="opt-list">
+        <li onclick="mcPick(this,'ps5',false)">A. Strong</li>
+        <li onclick="mcPick(this,'ps5',false)">B. Moderate</li>
+        <li onclick="mcPick(this,'ps5',true)">C. Partial</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EXERCISE 2: GAP FILL INTRODUCTION -->
+  <div class="ex-header">✏️ Exercise 2 — Gap Fill: Introduction</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Complete the introduction with ONE word per gap.</p>
+
+    <div class="yellow-box" style="margin-bottom:1rem">
+      <strong>Question:</strong> "The internet has made the world a better place to live. To what extent do you agree or disagree?"
+    </div>
+
+    <div class="model-box" style="line-height:2.4">
+      It is often <input type="text" id="g1" placeholder="verb..."> that the emergence of the internet has had an overwhelmingly positive
+      <input type="text" id="g2" placeholder="noun..."> on global society. I <input type="text" id="g3" placeholder="adverb..."> agree with
+      this view, <input type="text" id="g4" placeholder="adverb..."> because the internet has dramatically improved access to
+      <input type="text" id="g5" placeholder="noun..."> and enabled communication across vast distances.
+    </div>
+
+    <button class="btn-check" onclick="checkGap()">Check Answers</button>
+    <div class="feedback" id="gapFb"></div>
+
+    <div class="green-box" style="margin-top:1rem">
+      <strong>Word bank:</strong> argued / claimed / suggested · impact / effect / influence · strongly / firmly / wholeheartedly · primarily / mainly · information / education / knowledge
+    </div>
+  </div>
+
+  <!-- EXERCISE 3: MATCHING LINKERS -->
+  <div class="ex-header">✏️ Exercise 3 — Match the Linking Word to Its Function</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Match each linking word/phrase (1–6) with its function (A–F).</p>
+
+    <table>
+      <tr><th>Linker</th><th>Your Answer</th><th>Functions</th></tr>
+      <tr><td>1. Admittedly</td><td><input type="text" id="lk1" style="width:60px"></td><td rowspan="6" style="vertical-align:top; padding-top:.75rem">
+        <strong>A.</strong> Adding another point<br>
+        <strong>B.</strong> Giving a result<br>
+        <strong>C.</strong> Acknowledging the opposite view<br>
+        <strong>D.</strong> Giving a specific example<br>
+        <strong>E.</strong> Introducing a counter-argument<br>
+        <strong>F.</strong> Giving a reason
+      </td></tr>
+      <tr><td>2. Furthermore</td><td><input type="text" id="lk2" style="width:60px"></td></tr>
+      <tr><td>3. Consequently</td><td><input type="text" id="lk3" style="width:60px"></td></tr>
+      <tr><td>4. For instance</td><td><input type="text" id="lk4" style="width:60px"></td></tr>
+      <tr><td>5. Nevertheless</td><td><input type="text" id="lk5" style="width:60px"></td></tr>
+      <tr><td>6. This is because</td><td><input type="text" id="lk6" style="width:60px"></td></tr>
+    </table>
+
+    <button class="btn-check" onclick="checkLinkers()">Check Answers</button>
+    <div class="feedback" id="lkFb"></div>
+  </div>
+
+  <!-- EXERCISE 4: ERROR CORRECTION -->
+  <div class="ex-header">✏️ Exercise 4 — Error Correction</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Each sentence has ONE error related to opinion language or position. Find and correct it.</p>
+
+    <div class="ex-q">
+      <p>1. <em>"In my opinion, I think that schools should ban smartphones."</em></p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('e1')">Show Answer</button>
+      <div class="answer-reveal" id="e1">✅ "In my opinion, schools should ban smartphones." (Don't combine "In my opinion" + "I think" — choose one)</div>
+    </div>
+
+    <div class="ex-q">
+      <p>2. <em>Introduction: "I agree..." / Body 1: argues for / Body 2: argues against / Conclusion: "I disagree..."</em></p>
+      <textarea class="ans" placeholder="What's wrong here?"></textarea>
+      <button class="btn-reveal" onclick="rev('e2')">Show Answer</button>
+      <div class="answer-reveal" id="e2">✅ The position changes from "agree" to "disagree" — this is the most serious error in an opinion essay. Pick ONE position and keep it throughout, or clearly frame it as "partial agreement" from the start.</div>
+    </div>
+
+    <div class="ex-q">
+      <p>3. <em>"A lot of people think this is a good thing for society."</em></p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('e3')">Show Answer</button>
+      <div class="answer-reveal" id="e3">✅ "Many individuals consider this to be a beneficial development for society." (Replace informal "a lot of" and "a good thing")</div>
+    </div>
+
+    <div class="ex-q">
+      <p>4. <em>"I am agree with this statement because is very important for students."</em></p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('e4')">Show Answer</button>
+      <div class="answer-reveal" id="e4">✅ "I agree with this statement because it is very important for students." (Remove "am" before "agree"; add subject "it")</div>
+    </div>
+
+    <div class="ex-q">
+      <p>5. <em>"Finally, to sum up, in conclusion, I believe that..."</em></p>
+      <textarea class="ans" placeholder="Correction..."></textarea>
+      <button class="btn-reveal" onclick="rev('e5')">Show Answer</button>
+      <div class="answer-reveal" id="e5">✅ "In conclusion, I believe that..." (Choose ONE concluding phrase — don't stack three together)</div>
+    </div>
+  </div>
+
+  <!-- EXERCISE 5: PARAGRAPH ORDERING -->
+  <div class="ex-header">✏️ Exercise 5 — Paragraph Ordering (PEEL)</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">These sentences form ONE body paragraph using the PEEL structure. Number them 1–4.</p>
+
+    <div style="display:grid; gap:.6rem; margin-bottom:1rem;">
+      <div style="display:flex; align-items:center; gap:.75rem; background:var(--card); padding:.75rem; border-radius:8px; border:1px solid var(--border);">
+        <input type="number" min="1" max="4" id="ord1" style="width:55px; padding:.35rem; border-radius:6px; border:2px solid var(--border); background:var(--bg2); color:var(--text); text-align:center; font-size:1rem;">
+        <span>This demonstrates that hands-on experience often provides skills that cannot be replicated in a classroom setting.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:.75rem; background:var(--card); padding:.75rem; border-radius:8px; border:1px solid var(--border);">
+        <input type="number" min="1" max="4" id="ord2" style="width:55px; padding:.35rem; border-radius:6px; border:2px solid var(--border); background:var(--bg2); color:var(--text); text-align:center; font-size:1rem;">
+        <span>The first reason I support this view is that practical experience often teaches skills that formal education cannot.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:.75rem; background:var(--card); padding:.75rem; border-radius:8px; border:1px solid var(--border);">
+        <input type="number" min="1" max="4" id="ord3" style="width:55px; padding:.35rem; border-radius:6px; border:2px solid var(--border); background:var(--bg2); color:var(--text); text-align:center; font-size:1rem;">
+        <span>For example, many successful business owners began their careers through internships or apprenticeships rather than university degrees.</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:.75rem; background:var(--card); padding:.75rem; border-radius:8px; border:1px solid var(--border);">
+        <input type="number" min="1" max="4" id="ord4" style="width:55px; padding:.35rem; border-radius:6px; border:2px solid var(--border); background:var(--bg2); color:var(--text); text-align:center; font-size:1rem;">
+        <span>When students enter real workplaces, they learn to manage time, collaborate, and solve unpredictable problems — skills that are difficult to teach theoretically.</span>
+      </div>
+    </div>
+
+    <button class="btn-check" onclick="checkOrder()">Check Order</button>
+    <div class="feedback" id="ordFb"></div>
+
+    <div class="green-box" style="margin-top:1rem">
+      <strong>Remember PEEL:</strong> Point → Explain → Example → Link
+    </div>
+  </div>
+
+  <!-- EXERCISE 6: PARAPHRASING THE STATEMENT -->
+  <div class="ex-header">✏️ Exercise 6 — Paraphrase the Statement</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Paraphrase each statement (1-2 sentences) as you would in an introduction. Don't copy the original words.</p>
+
+    <div class="ex-q">
+      <p>1. "Children should be taught how to manage money at school."</p>
+      <textarea class="ans" placeholder="Your paraphrase..."></textarea>
+      <button class="btn-reveal" onclick="rev('p1')">Show Sample</button>
+      <div class="answer-reveal" id="p1">✅ "It is often suggested that financial literacy should form part of the school curriculum for young people."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>2. "The government should provide free healthcare for everyone."</p>
+      <textarea class="ans" placeholder="Your paraphrase..."></textarea>
+      <button class="btn-reveal" onclick="rev('p2')">Show Sample</button>
+      <div class="answer-reveal" id="p2">✅ "Some people believe that medical services should be funded by the state and made available to all citizens at no cost."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>3. "People who commit minor crimes should do community service instead of going to prison."</p>
+      <textarea class="ans" placeholder="Your paraphrase..."></textarea>
+      <button class="btn-reveal" onclick="rev('p3')">Show Sample</button>
+      <div class="answer-reveal" id="p3">✅ "It is sometimes argued that individuals guilty of low-level offences should undertake unpaid work for the community rather than face imprisonment."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>4. "Advertising aimed at children should be banned."</p>
+      <textarea class="ans" placeholder="Your paraphrase..."></textarea>
+      <button class="btn-reveal" onclick="rev('p4')">Show Sample</button>
+      <div class="answer-reveal" id="p4">✅ "There is a view that marketing campaigns directed at young people should be prohibited entirely."</div>
+    </div>
+  </div>
+
+  <!-- EXERCISE 7: THESIS STATEMENT BUILDER -->
+  <div class="ex-header">✏️ Exercise 7 — Build a Thesis Statement</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">For each topic, write ONE sentence stating your position + ONE sentence with your two reasons.</p>
+
+    <div class="ex-q">
+      <p>1. "Universities should give equal weighting to extracurricular activities and academic grades when accepting students."</p>
+      <p style="font-weight:400; color:var(--sub); font-size:.85rem;">Your position:</p>
+      <textarea class="ans" placeholder="I [agree/disagree/partially agree] because..."></textarea>
+    </div>
+
+    <div class="ex-q">
+      <p>2. "Companies should be required to give employees unlimited paid sick leave."</p>
+      <p style="font-weight:400; color:var(--sub); font-size:.85rem;">Your position:</p>
+      <textarea class="ans" placeholder="I [agree/disagree/partially agree] because..."></textarea>
+    </div>
+
+    <div class="ex-q">
+      <p>3. "All forms of advertising for unhealthy food should be banned."</p>
+      <p style="font-weight:400; color:var(--sub); font-size:.85rem;">Your position:</p>
+      <textarea class="ans" placeholder="I [agree/disagree/partially agree] because..."></textarea>
+    </div>
+
+    <div class="green-box" style="margin-top:1rem">
+      <strong>Tip:</strong> Make sure your two reasons are DIFFERENT from each other — don't just repeat the same idea in different words.
+    </div>
+  </div>
+
+  <!-- EXERCISE 8: CONCESSION-COUNTER PRACTICE -->
+  <div class="ex-header">✏️ Exercise 8 — Concession + Counter Practice</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Complete each "Admittedly... Nevertheless..." pair to strengthen the argument.</p>
+
+    <div class="ex-q">
+      <p>1. <strong>Position:</strong> Students should not be given homework.<br>
+      Admittedly, homework can help reinforce classroom learning. Nevertheless, ___________________________</p>
+      <textarea class="ans" placeholder="Complete the counter-argument..."></textarea>
+      <button class="btn-reveal" onclick="rev('c1')">Show Sample</button>
+      <div class="answer-reveal" id="c1">✅ "...excessive homework often leads to stress and reduces the time students have for rest, hobbies, and family life, which are equally important for development."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>2. <strong>Position:</strong> Remote work is better than office work.<br>
+      Admittedly, working in an office makes face-to-face collaboration easier. Nevertheless, ___________________________</p>
+      <textarea class="ans" placeholder="Complete the counter-argument..."></textarea>
+      <button class="btn-reveal" onclick="rev('c2')">Show Sample</button>
+      <div class="answer-reveal" id="c2">✅ "...most modern communication tools, such as video conferencing software, make remote collaboration almost as effective, while saving employees significant commuting time."</div>
+    </div>
+
+    <div class="ex-q">
+      <p>3. <strong>Position:</strong> Zoos should be banned.<br>
+      Admittedly, zoos play a role in protecting endangered species. Nevertheless, ___________________________</p>
+      <textarea class="ans" placeholder="Complete the counter-argument..."></textarea>
+      <button class="btn-reveal" onclick="rev('c3')">Show Sample</button>
+      <div class="answer-reveal" id="c3">✅ "...keeping animals in captivity for the entertainment of visitors causes considerable stress and represents an outdated approach that conservation programs in natural habitats can replace."</div>
+    </div>
+  </div>
+
+  <!-- EXERCISE 9: GAP FILL FULL PARAGRAPH -->
+  <div class="ex-header">✏️ Exercise 9 — Gap Fill: Complete Body Paragraph</div>
+  <div class="ex-body">
+    <p style="margin-bottom:1rem;color:var(--sub)">Complete this body paragraph using words from the bank.</p>
+
+    <div class="yellow-box" style="margin-bottom:1rem">
+      <strong>Question:</strong> "Social media has done more harm than good. To what extent do you agree?"
+    </div>
+
+    <div class="model-box" style="line-height:2.4">
+      <input type="text" id="bg1" placeholder="..."> reason supporting this view is that social media platforms have been
+      <input type="text" id="bg2" placeholder="..."> with rising levels of anxiety among teenagers. <input type="text" id="bg3" placeholder="..."> users
+      constantly compare their lives to the curated, unrealistic images posted by others, this can severely damage self-esteem.
+      <input type="text" id="bg4" placeholder="..."> instance, a 2019 study found that teenagers who spent more than three
+      hours per day on social media were significantly more likely to report symptoms of depression.
+      <input type="text" id="bg5" placeholder="..."> demonstrates that, despite its benefits for communication, social media's
+      psychological costs cannot be ignored.
+    </div>
+
+    <button class="btn-check" onclick="checkGap2()">Check Answers</button>
+    <div class="feedback" id="gap2Fb"></div>
+
+    <div class="green-box" style="margin-top:1rem">
+      <strong>Word bank:</strong> One / The first / A key · linked / associated · Because / Since / As · For · This
+    </div>
+  </div>
+
+  <!-- EXERCISE 10: FULL ESSAY WRITING -->
+  <div class="ex-header">✏️ Exercise 10 — Write a Full Essay</div>
+  <div class="ex-body">
+
+    <div class="yellow-box" style="margin-bottom:1rem">
+      <strong>Question:</strong> "Some people think that the government should provide financial support to artists. Others believe that art should be funded only through ticket sales, donations, and private sponsorship."<br><br>
+      <strong>To what extent do you agree or disagree?</strong>
+    </div>
+
+    <p style="margin-bottom:.5rem; font-weight:600;">Plan first — then write (aim for 250–280 words):</p>
+
+    <div class="green-box" style="margin-bottom:1rem">
+      <strong>Quick plan:</strong><br>
+      • My position: ____________________<br>
+      • Reason 1: ____________________<br>
+      • Reason 2: ____________________<br>
+      • Concession (optional): ____________________
+    </div>
+
+    <textarea class="ans" style="min-height:260px;" placeholder="Introduction:&#10;&#10;Body 1:&#10;&#10;Body 2:&#10;&#10;Conclusion:"></textarea>
+
+    <button class="btn-reveal" onclick="rev('ex10')">Show Sample Essay</button>
+    <div class="answer-reveal" id="ex10">
+      ✅ <strong>Sample Essay (Partial Agreement, 261 words):</strong><br><br>
+      It is sometimes suggested that governments should financially support artists, while others argue that the arts should rely solely on ticket sales, donations, and private sponsorship. I believe that, while private funding plays an important role, government support remains essential for certain forms of art.<br><br>
+      On the one hand, relying entirely on private funding makes sense for popular forms of entertainment that can attract large audiences and sponsorship deals. Commercial films, mainstream music, and popular theatre productions, for example, generate substantial revenue through ticket sales alone, meaning government funding for these areas would be an unnecessary use of public money that could be better spent elsewhere.<br><br>
+      On the other hand, many valuable art forms would simply disappear without government support. Admittedly, private sponsors are often willing to fund popular projects, but they rarely invest in experimental, traditional, or niche art forms that have limited commercial appeal. For instance, traditional folk music, classical theatre, and experimental visual art frequently struggle to attract private investment, despite their cultural and historical importance. Without state funding, such art forms would gradually vanish, resulting in a significant loss of cultural diversity.<br><br>
+      In conclusion, while I accept that commercially successful art should be funded privately, I do not believe this model can be applied to all forms of artistic expression. Government funding remains crucial for preserving culturally important but commercially unviable art forms, and a combined funding approach is therefore the most sensible solution.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5 — CHECKLIST
+══════════════════════════════════════════════ -->
+<div class="section" id="s5">
+
+  <div class="card">
+    <div class="card-title">✅ Before You Submit — Checklist</div>
+
+    <div class="card-title" style="font-size:1rem; margin-top:1rem;">Position</div>
+    <ul class="checklist">
+      <li>My position is clearly stated in the introduction</li>
+      <li>My position does NOT change anywhere in the essay</li>
+      <li>My conclusion restates the SAME position as my introduction</li>
+      <li>If I chose "partial agreement," each body paragraph addresses a different part of the statement</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem; margin-top:1rem;">Structure</div>
+    <ul class="checklist">
+      <li>Introduction = paraphrase + position</li>
+      <li>Each body paragraph follows PEEL (Point, Explain, Example, Link)</li>
+      <li>Each body paragraph has ONE main idea</li>
+      <li>Conclusion summarizes — does NOT introduce new ideas</li>
+      <li>I have written 250+ words</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem; margin-top:1rem;">Language</div>
+    <ul class="checklist">
+      <li>I used varied opinion language (not just "I think")</li>
+      <li>I used linking words appropriately (Furthermore, However, Consequently...)</li>
+      <li>I included at least one specific example per body paragraph</li>
+      <li>I avoided informal phrases (a lot of, etc., and so on)</li>
+    </ul>
+
+    <div class="card-title" style="font-size:1rem; margin-top:1rem;">Grammar</div>
+    <ul class="checklist">
+      <li>I used a range of sentence structures (simple, compound, complex)</li>
+      <li>I checked subject-verb agreement</li>
+      <li>I checked article use (a/an/the)</li>
+      <li>I avoided repeating the same sentence starter</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ Quick Reference — Most Used Phrases</div>
+    <div class="vgrid">
+      <div class="vcard">
+        <strong>Introductions</strong>
+        <span>It is often argued that...</span>
+        <span>Some people believe that...</span>
+        <span>I [strongly/firmly] agree/disagree...</span>
+      </div>
+      <div class="vcard">
+        <strong>Body Paragraphs</strong>
+        <span>One reason for this is...</span>
+        <span>This is because...</span>
+        <span>For example/instance...</span>
+        <span>This demonstrates that...</span>
+      </div>
+      <div class="vcard">
+        <strong>Counter-arguments</strong>
+        <span>Admittedly, ...</span>
+        <span>Nevertheless, ...</span>
+        <span>While it is true that...</span>
+      </div>
+      <div class="vcard">
+        <strong>Conclusions</strong>
+        <span>In conclusion, ...</span>
+        <span>To summarize, ...</span>
+        <span>Overall, I believe that...</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- end wrap -->
+
+<button class="scroll-top" id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function toggleTheme(){
+    const h=document.documentElement;
+    const t=h.getAttribute('data-theme')==='dark'?'light':'dark';
+    h.setAttribute('data-theme',t);
+    localStorage.setItem('ielts-ad-theme',t);
+  }
+  const saved=localStorage.getItem('ielts-ad-theme')||'light';
+  document.documentElement.setAttribute('data-theme',saved);
+
+  function show(i){
+    document.querySelectorAll('.section').forEach((s,j)=>s.classList.toggle('active',i===j));
+    document.querySelectorAll('.nav-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  window.addEventListener('scroll',()=>{
+    document.getElementById('scrollBtn').classList.toggle('show',window.scrollY>300);
+  });
+
+  function mcPick(el,id,correct){
+    const q=document.getElementById(id);
+    const items = q.querySelectorAll('li');
+    let correctEl = null;
+    items.forEach(li=>{
+      li.style.pointerEvents='none';
+    });
+    items.forEach((li,idx)=>{
+      if(li===el && correct){ li.classList.add('correct'); correctEl=li; }
+      else if(li===el && !correct){ li.classList.add('wrong'); }
+    });
+    if(!correct){
+      // find and highlight correct one by re-checking onclick attr
+      items.forEach(li=>{
+        const onclickAttr = li.getAttribute('onclick');
+        if(onclickAttr && onclickAttr.includes(',true)')){
+          li.classList.add('correct');
+        }
+      });
+    }
+  }
+
+  function checkGap(){
+    const answers=[
+      {id:'g1',ok:['argued','claimed','suggested','said','believed']},
+      {id:'g2',ok:['impact','effect','influence']},
+      {id:'g3',ok:['strongly','firmly','wholeheartedly','completely']},
+      {id:'g4',ok:['primarily','mainly','chiefly','largely']},
+      {id:'g5',ok:['information','education','knowledge','news']}
+    ];
+    let score=0;
+    answers.forEach(a=>{
+      const v=(document.getElementById(a.id).value||'').trim().toLowerCase();
+      const ok=a.ok.includes(v);
+      document.getElementById(a.id).style.borderColor=ok?'var(--green)':'var(--red)';
+      if(ok)score++;
+    });
+    const fb=document.getElementById('gapFb');
+    fb.className='feedback show '+(score===5?'ok':'bad');
+    fb.textContent=score===5?'✅ Perfect! All 5 correct.':`${score}/5 correct. Check the word bank and try again.`;
+  }
+
+  function checkGap2(){
+    const answers=[
+      {id:'bg1',ok:['one','the first','a key','one key']},
+      {id:'bg2',ok:['linked','associated']},
+      {id:'bg3',ok:['because','since','as']},
+      {id:'bg4',ok:['for']},
+      {id:'bg5',ok:['this']}
+    ];
+    let score=0;
+    answers.forEach(a=>{
+      const v=(document.getElementById(a.id).value||'').trim().toLowerCase();
+      const ok=a.ok.includes(v);
+      document.getElementById(a.id).style.borderColor=ok?'var(--green)':'var(--red)';
+      if(ok)score++;
+    });
+    const fb=document.getElementById('gap2Fb');
+    fb.className='feedback show '+(score===5?'ok':'bad');
+    fb.textContent=score===5?'✅ Perfect! All 5 correct.':`${score}/5 correct. Check the word bank and try again.`;
+  }
+
+  function rev(id){
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  function checkLinkers(){
+    const correct={lk1:'C',lk2:'A',lk3:'B',lk4:'D',lk5:'E',lk6:'F'};
+    let score=0;
+    Object.keys(correct).forEach(id=>{
+      const v=(document.getElementById(id).value||'').trim().toUpperCase();
+      const ok=v===correct[id];
+      document.getElementById(id).style.borderColor=ok?'var(--green)':'var(--red)';
+      if(ok)score++;
+    });
+    const fb=document.getElementById('lkFb');
+    fb.className='feedback show '+(score===6?'ok':'bad');
+    fb.textContent=score===6?'✅ All correct! Excellent linking knowledge!':
+      `${score}/6 correct. Answers: 1-C, 2-A, 3-B, 4-D, 5-E, 6-F`;
+  }
+
+  function checkOrder(){
+    const correct={ord1:3,ord2:1,ord3:4,ord4:2};
+    let score=0;
+    Object.keys(correct).forEach(id=>{
+      const v=parseInt(document.getElementById(id).value);
+      const ok=v===correct[id];
+      document.getElementById(id).style.borderColor=ok?'var(--green)':'var(--red)';
+      if(ok)score++;
+    });
+    const fb=document.getElementById('ordFb');
+    fb.className='feedback show '+(score===4?'ok':'bad');
+    fb.textContent=score===4?'✅ Perfect PEEL order!':
+      `${score}/4 correct. Correct order: 1→Point, 4→Explain, 3→Example, 2→Link (i.e. sentence 2 first, then sentence 4, then sentence 3, then sentence 1)`;
+  }
+</script>
+</body>
+</html>
